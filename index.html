@@ -1,0 +1,512 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPOTIBAI | Your Music. Your World.</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body data-theme="neon">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            SPOTI<span>BAI</span>
+        </div>
+
+        <nav class="main-nav">
+            <button class="nav-link active" onclick="showPage('home', this)">
+                <span>⌂</span> Home
+            </button>
+
+            <button class="nav-link" onclick="showPage('explore', this)">
+                <span>⌕</span> Explore
+            </button>
+        </nav>
+
+        <div class="library-heading">
+            <span>YOUR LIBRARY</span>
+            <button class="add-playlist" title="Create playlist">+</button>
+        </div>
+
+        <nav class="library-nav">
+            <button class="nav-link" onclick="showPage('karaoke', this)">
+                <span>🎤</span> Karaoke
+            </button>
+
+            <button class="nav-link" onclick="showPage('lyric-lab', this)">
+                <span>♫</span> Lyric Lab
+            </button>
+
+            <button class="nav-link" onclick="showPage('crew', this)">
+                <span>♧</span> My Crew
+            </button>
+
+            <button class="nav-link" onclick="showPage('dna', this)">
+                <span>♡</span> My Music DNA
+            </button>
+        </nav>
+
+        <div class="sidebar-playlists">
+            <p>YOUR PLAYLISTS</p>
+            <a href="#" onclick="return false">Late Night Vibes</a>
+            <a href="#" onclick="return false">Main Character Energy</a>
+            <a href="#" onclick="return false">Karaoke Favorites</a>
+            <a href="#" onclick="return false">Pink Noise</a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <span>SPOTIBAI</span>
+            <small>YOUR MUSIC. YOUR WORLD.</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-arrows">
+                <button onclick="history.back()" title="Go back">‹</button>
+                <button onclick="history.forward()" title="Go forward">›</button>
+            </div>
+
+            <div class="topbar-right">
+                <span class="status-label">MUSIC IS YOUR LANGUAGE</span>
+
+                <select id="themeSelect" onchange="changeTheme(this.value)">
+                    <option value="neon">Neon Pink</option>
+                    <option value="dark">Midnight</option>
+                    <option value="blush">Blush</option>
+                    <option value="violet">Electric Violet</option>
+                </select>
+            </div>
+        </header>
+
+
+        <!-- HOME PAGE -->
+        <section class="page active" id="home">
+
+            <div class="hero">
+                <div class="hero-content">
+                    <p class="eyebrow">WELCOME TO YOUR MUSIC UNIVERSE</p>
+
+                    <h1>FEEL THE<br><span>BEAT.</span></h1>
+
+                    <p class="hero-description">
+                        More than just music. Discover songs, sing your heart out,
+                        challenge your friends, and create your own sound.
+                    </p>
+
+                    <button class="primary-btn" onclick="showPage('explore')">
+                        EXPLORE MUSIC ↗
+                    </button>
+                </div>
+
+                <div class="hero-art">
+                    <div class="vinyl">
+                        <div class="vinyl-center">
+                            <span>SB</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-sticker">TURN<br>IT UP!</div>
+                    <div class="hero-number">01 / 06</div>
+                </div>
+            </div>
+
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR DAILY SOUNDTRACK</p>
+                    <h2>MADE FOR YOUR MOOD.</h2>
+                </div>
+
+                <button class="text-btn" onclick="showPage('explore')">
+                    SEE ALL →
+                </button>
+            </div>
+
+
+            <div class="mood-grid">
+                <div class="mood-card mood-pink" onclick="filterSongs('Pop')">
+                    <span>01</span>
+                    <h3>POP<br>ENERGY</h3>
+                    <p>For your main character moments.</p>
+                    <div class="mood-symbol">✦</div>
+                </div>
+
+                <div class="mood-card mood-purple" onclick="filterSongs('R&B')">
+                    <span>02</span>
+                    <h3>R&B<br>AFTER DARK</h3>
+                    <p>Slow sounds and late-night vibes.</p>
+                    <div class="mood-symbol">♫</div>
+                </div>
+
+                <div class="mood-card mood-green" onclick="filterSongs('K-Pop')">
+                    <span>03</span>
+                    <h3>K-POP<br>FEVER</h3>
+                    <p>Turn the volume all the way up.</p>
+                    <div class="mood-symbol">★</div>
+                </div>
+            </div>
+
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">HANDPICKED FOR YOU</p>
+                    <h2>THE SOUND BOARD.</h2>
+                </div>
+
+                <button class="text-btn" onclick="showPage('explore')">
+                    EXPLORE →
+                </button>
+            </div>
+
+            <div class="song-grid" id="homeSongs"></div>
+
+
+            <div class="feature-banner">
+                <div>
+                    <p class="eyebrow">YOUR VOICE. YOUR MOMENT.</p>
+                    <h2>READY TO<br>TAKE THE MIC?</h2>
+                    <p>Choose a song and make it your own.</p>
+
+                    <button class="primary-btn" onclick="showPage('karaoke')">
+                        START KARAOKE ↗
+                    </button>
+                </div>
+
+                <div class="mic-art">🎤</div>
+            </div>
+
+        </section>
+
+
+
+        <!-- EXPLORE PAGE -->
+        <section class="page" id="explore">
+
+            <div class="page-intro">
+                <p class="eyebrow">FIND YOUR NEXT FAVORITE</p>
+                <h1>EXPLORE<span>.</span></h1>
+                <p>Discover new sounds and find the music that matches your vibe.</p>
+            </div>
+
+            <div class="search-container">
+                <span>⌕</span>
+                <input type="text" id="songSearch" placeholder="Search songs, artists, or genres..." oninput="searchSongs()">
+            </div>
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterSongs('All', this)">All</button>
+                <button class="filter-btn" onclick="filterSongs('Pop', this)">Pop</button>
+                <button class="filter-btn" onclick="filterSongs('R&B', this)">R&B</button>
+                <button class="filter-btn" onclick="filterSongs('K-Pop', this)">K-Pop</button>
+                <button class="filter-btn" onclick="filterSongs('Alternative', this)">Alternative</button>
+            </div>
+
+            <div class="song-grid" id="exploreSongs"></div>
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR COLLECTION</p>
+                    <h2>LIKED SONGS.</h2>
+                </div>
+            </div>
+
+            <div class="song-grid" id="favoriteSongs"></div>
+
+        </section>
+
+
+
+        <!-- KARAOKE PAGE -->
+        <section class="page" id="karaoke">
+
+            <div class="page-intro">
+                <p class="eyebrow">THE STAGE IS YOURS</p>
+                <h1>TAKE THE <span>MIC.</span></h1>
+                <p>Choose your song, switch your karaoke mode, and sing along.</p>
+            </div>
+
+            <div class="karaoke-layout">
+
+                <div class="karaoke-panel">
+                    <div class="karaoke-screen">
+                        <div class="screen-circle">♫</div>
+                        <p class="eyebrow">NOW ON THE STAGE</p>
+                        <h2 id="karaokeTitle">SELECT A SONG</h2>
+                        <p id="karaokeArtist">Your performance starts here.</p>
+                    </div>
+
+                    <div class="karaoke-controls">
+                        <label class="toggle-row">
+                            <span>
+                                <strong>Instrumental Mode</strong>
+                                <small>Practice with an instrumental track when available.</small>
+                            </span>
+
+                            <input type="checkbox" id="instrumentalToggle">
+                            <span class="toggle-switch"></span>
+                        </label>
+
+                        <p id="instrumentalMessage" class="small-message">
+                            Instrumental mode is currently a demo setting.
+                        </p>
+
+                        <button class="primary-btn full-btn" onclick="toggleKaraokePlay()">
+                            <span id="karaokePlayIcon">▶</span> PLAY PERFORMANCE
+                        </button>
+
+                        <button class="outline-btn full-btn" onclick="startRecording()">
+                            🎙 START RECORDING
+                        </button>
+
+                        <p id="recordingStatus" class="recording-status">
+                            Recording is not active.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="karaoke-list">
+                    <p class="eyebrow">PICK YOUR TRACK</p>
+                    <h2>SONG SELECTION</h2>
+
+                    <div id="karaokeSongs"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- LYRIC LAB PAGE -->
+        <section class="page" id="lyric-lab">
+
+            <div class="page-intro">
+                <p class="eyebrow">HOW WELL DO YOU KNOW YOUR MUSIC?</p>
+                <h1>LYRIC <span>LAB.</span></h1>
+                <p>Complete the missing words and test your music knowledge.</p>
+            </div>
+
+            <div class="game-panel">
+
+                <div class="game-top">
+                    <span class="game-label">FILL IN THE BLANK</span>
+                    <span class="game-score">SCORE: <strong id="gameScore">0</strong></span>
+                </div>
+
+                <div class="game-content">
+                    <div class="game-icon">♫</div>
+
+                    <p class="eyebrow">COMPLETE THE LINE</p>
+
+                    <h2 id="lyricQuestion">
+                        The night is young and the stars are ______.
+                    </h2>
+
+                    <input type="text" id="lyricAnswer" placeholder="Type your answer...">
+
+                    <button class="primary-btn" onclick="checkAnswer()">
+                        SUBMIT ANSWER ↗
+                    </button>
+
+                    <p id="gameFeedback"></p>
+
+                    <button class="text-btn" onclick="nextQuestion()">
+                        NEXT QUESTION →
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">TOP PLAYERS</p>
+                    <h2>THE SCOREBOARD.</h2>
+                </div>
+            </div>
+
+            <div class="leaderboard" id="leaderboard"></div>
+
+        </section>
+
+
+
+        <!-- MY CREW PAGE -->
+        <section class="page" id="crew">
+
+            <div class="page-intro">
+                <p class="eyebrow">GOOD MUSIC IS BETTER TOGETHER</p>
+                <h1>MY <span>CREW.</span></h1>
+                <p>Keep your music streak going and enjoy music with friends.</p>
+            </div>
+
+            <div class="streak-panel">
+                <div class="streak-number">
+                    <span>🔥</span>
+                    <h2 id="streakCount">0</h2>
+                    <p>DAY STREAK</p>
+                </div>
+
+                <div class="streak-info">
+                    <p class="eyebrow">KEEP THE MOMENTUM</p>
+                    <h2>DON'T BREAK<br>THE BEAT.</h2>
+                    <p>Check in daily to keep your music streak alive.</p>
+
+                    <button class="primary-btn" onclick="checkIn()">
+                        CHECK IN TODAY ↗
+                    </button>
+
+                    <p id="streakMessage"></p>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR MUSIC CIRCLE</p>
+                    <h2>THE CREW.</h2>
+                </div>
+            </div>
+
+            <div class="friend-grid">
+                <div class="friend-card">
+                    <div class="friend-avatar">A</div>
+                    <h3>Alex</h3>
+                    <p>🔥 7 day streak</p>
+                </div>
+
+                <div class="friend-card">
+                    <div class="friend-avatar">M</div>
+                    <h3>Mika</h3>
+                    <p>🔥 5 day streak</p>
+                </div>
+
+                <div class="friend-card">
+                    <div class="friend-avatar">J</div>
+                    <h3>Jamie</h3>
+                    <p>🔥 3 day streak</p>
+                </div>
+            </div>
+
+            <div class="duet-panel">
+                <div>
+                    <p class="eyebrow">TWO VOICES. ONE SONG.</p>
+                    <h2>START A DUET.</h2>
+                    <p>Record your voice and create a performance with a friend.</p>
+                </div>
+
+                <button class="primary-btn" onclick="startRecording()">
+                    🎙 RECORD YOUR VOICE
+                </button>
+            </div>
+
+        </section>
+
+
+
+        <!-- MY MUSIC DNA PAGE -->
+        <section class="page" id="dna">
+
+            <div class="page-intro">
+                <p class="eyebrow">YOUR PERSONAL SOUND IDENTITY</p>
+                <h1>MY MUSIC <span>DNA.</span></h1>
+                <p>Select up to five songs that describe your music taste.</p>
+            </div>
+
+            <div class="dna-panel">
+                <div class="dna-header">
+                    <div>
+                        <p class="eyebrow">YOUR TOP PICKS</p>
+                        <h2>YOUR SOUND PROFILE.</h2>
+                    </div>
+
+                    <div class="pick-counter">
+                        <strong id="pickCount">0</strong>/5
+                    </div>
+                </div>
+
+                <p class="small-message">
+                    Choose up to five favorite songs to build your music identity.
+                </p>
+
+                <div id="dnaSongs" class="dna-song-list"></div>
+
+                <button class="primary-btn" onclick="saveDNA()">
+                    SAVE MY MUSIC DNA ↗
+                </button>
+
+                <p id="dnaMessage"></p>
+            </div>
+
+        </section>
+
+
+        <footer class="footer">
+            <p>SPOTIBAI © 2026</p>
+            <p>YOUR MUSIC. YOUR WORLD.</p>
+        </footer>
+
+    </main>
+
+
+
+    <!-- BOTTOM MUSIC PLAYER -->
+    <footer class="bottom-player">
+
+        <div class="player-song">
+            <div class="mini-cover">♫</div>
+
+            <div>
+                <h4 id="playerTitle">No song selected</h4>
+                <p id="playerArtist">Choose something to play</p>
+            </div>
+
+            <button class="like-player" onclick="toggleCurrentFavorite()">♡</button>
+        </div>
+
+
+        <div class="player-center">
+            <div class="player-buttons">
+                <button title="Previous">◀</button>
+                <button class="play-button" onclick="toggleMainPlay()" id="mainPlayButton">▶</button>
+                <button title="Next">▶</button>
+            </div>
+
+            <div class="progress-area">
+                <span>0:00</span>
+                <div class="progress-track">
+                    <div class="progress-fill"></div>
+                </div>
+                <span>0:00</span>
+            </div>
+        </div>
+
+
+        <div class="player-extra">
+            <span>♫</span>
+            <div class="volume-track">
+                <div></div>
+            </div>
+        </div>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
